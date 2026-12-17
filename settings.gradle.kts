@@ -1,0 +1,1 @@
+rootProject.name = "jwtpeek-jetbrains"

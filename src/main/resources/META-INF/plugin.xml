@@ -1,0 +1,43 @@
+<idea-plugin>
+    <id>com.ahguldas.jwtpeek</id>
+    <name>JwtPeek - Offline JWT Decoder &amp; Verifier</name>
+    <vendor email="ahguldas@gmail.com" url="https://github.com/ahguldas-byte/jwtpeek-jetbrains">Ahmet Guldas</vendor>
+    <description><![CDATA[
+        <p><strong>Decode and verify JWT tokens 100% offline inside IntelliJ IDEA, PyCharm, WebStorm, PhpStorm, GoLand, and Rider.</strong></p>
+        <p>Stop pasting production bearer tokens into random websites. JwtPeek decodes JWT headers, payloads, UTC timestamps, and expiration status locally in memory with zero network calls.</p>
+        <h3>Free Features</h3>
+        <ul>
+            <li><strong>Instant Offline JWT Decode (Ctrl+Alt+J):</strong> Decode selected or pasted JWT/Bearer tokens with formatted Header, Payload, expiration status, and security warnings.</li>
+        </ul>
+        <h3>Pro Features ($19/year via Polar.sh)</h3>
+        <ul>
+            <li><strong>Local HMAC Signature Verification (HS256 / HS384 / HS512):</strong> Cryptographically verify JWT signatures offline using Java javax.crypto.Mac.</li>
+            <li><strong>Signed Test JWT Generator:</strong> Mint signed HS256 test tokens with custom subject and expiry directly into your clipboard.</li>
+        </ul>
+    ]]></description>
+    <change-notes><![CDATA[
+        <p><strong>1.0.0</strong> - Initial release with 100% offline JWT decoding, expiry checks, local HS256/384/512 signature verification, and signed test JWT generation.</p>
+    ]]></change-notes>
+
+    <depends>com.intellij.modules.platform</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <applicationService serviceImplementation="com.ahguldas.jwtpeek.JwtPeekStateService"/>
+    </extensions>
+
+    <actions>
+        <group id="JwtPeek.Menu" text="JwtPeek" description="JwtPeek Offline JWT Decoder &amp; Verifier" popup="true">
+            <add-to-group group-id="ToolsMenu" anchor="last"/>
+            <action id="JwtPeek.Decode" class="com.ahguldas.jwtpeek.DecodeJwtAction"
+                    text="Decode JWT Offline" description="Decode selected or pasted JWT token offline">
+                <keyboard-shortcut keymap="$default" first-keystroke="control alt J"/>
+            </action>
+            <action id="JwtPeek.Verify" class="com.ahguldas.jwtpeek.VerifyJwtAction"
+                    text="Verify HMAC Signature (Pro)" description="Verify HS256/HS384/HS512 signature offline"/>
+            <action id="JwtPeek.Generate" class="com.ahguldas.jwtpeek.GenerateJwtAction"
+                    text="Generate Signed Test JWT (Pro)" description="Generate a signed HS256 test JWT into clipboard"/>
+            <action id="JwtPeek.ActivatePro" class="com.ahguldas.jwtpeek.ActivateProAction"
+                    text="Activate JwtPeek Pro ($19/yr)" description="Enter your Polar.sh license key"/>
+        </group>
+    </actions>
+</idea-plugin>
